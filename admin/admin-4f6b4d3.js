@@ -159,7 +159,7 @@ async function enterAdmin(session) {
   } catch (error) {
     console.error("Admin authorization failed", error);
     await supabase.auth.signOut();
-    showLogin("This NomadX account is not approved for admin access.");
+    showLogin("This Tourguy account is not approved for admin access.");
   }
 }
 
@@ -187,7 +187,7 @@ function showRecovery(message = "") {
 
 function applyRoleAccess() {
   const { email, role } = state.context;
-  document.querySelector("#adminEmail").textContent = email || "NomadX admin";
+  document.querySelector("#adminEmail").textContent = email || "Tourguy admin";
   document.querySelector("#adminRole").textContent = role;
   document.querySelector("#adminInitial").textContent = (email || "N").charAt(0).toUpperCase();
 
@@ -1900,7 +1900,7 @@ document.querySelector("#forgotPasswordButton").addEventListener("click", async 
   const email = emailInput.value.trim();
   loginError.classList.remove("is-success");
   if (!email || !emailInput.checkValidity()) {
-    loginError.textContent = "Enter your NomadX account email first.";
+    loginError.textContent = "Enter your Tourguy account email first.";
     emailInput.focus();
     return;
   }
