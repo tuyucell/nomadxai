@@ -2,7 +2,7 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 import { mountNotifications } from './notifications.js?v=20261016compact10';
 import { mountRoadTripPlaces, unmountRoadTripPlaces } from './road-trip-places.js?v=20261102';
-import { mountGoogleCloud, unmountGoogleCloud } from './google-cloud.js?v=20261222';
+import { mountGoogleCloud, unmountGoogleCloud } from './google-cloud.js?v=629150399477b2c8';
 
 const SUPABASE_URL = "https://mewpnmaoihjksorvayjh.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_C2aTJ8BwNZFNyYcLUehGew_eRqDwTAe";
