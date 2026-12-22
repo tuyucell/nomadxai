@@ -2,6 +2,7 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 import { mountNotifications } from './notifications.js?v=20261016compact10';
 import { mountRoadTripPlaces, unmountRoadTripPlaces } from './road-trip-places.js?v=20261102';
+import { mountGoogleCloud, unmountGoogleCloud } from './google-cloud.js?v=20261222';
 
 const SUPABASE_URL = "https://mewpnmaoihjksorvayjh.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_C2aTJ8BwNZFNyYcLUehGew_eRqDwTAe";
@@ -52,6 +53,7 @@ const AI_QUALITY_PRESETS = {
 
 const sectionTitles = {
   overview: "Overview",
+  "google-cloud": "Google Cloud",
   flags: "Feature flags",
   announcements: "Announcements",
   notifications: "Push notifications",
@@ -165,6 +167,7 @@ async function enterAdmin(session) {
 
 function showLogin(message = "", isSuccess = false) {
   unmountRoadTripPlaces(document.querySelector('#roadTripPlacesControls'));
+  unmountGoogleCloud(document.querySelector('#googleCloudDashboard'));
   document.querySelector('#section-notifications')?.replaceChildren();
   state.context = null;
   appView.hidden = true;
@@ -177,6 +180,7 @@ function showLogin(message = "", isSuccess = false) {
 
 function showRecovery(message = "") {
   unmountRoadTripPlaces(document.querySelector('#roadTripPlacesControls'));
+  unmountGoogleCloud(document.querySelector('#googleCloudDashboard'));
   state.context = null;
   appView.hidden = true;
   loginView.hidden = false;
@@ -197,6 +201,15 @@ function applyRoleAccess() {
   document.querySelectorAll("[data-role='moderation']").forEach((node) => {
     node.hidden = !["owner", "moderator"].includes(role);
   });
+}
+
+function loadGoogleCloud() {
+  if (state.context?.role !== 'owner') return;
+  return mountGoogleCloud(document.querySelector('#googleCloudDashboard'), async () => {
+    const { data, error } = await supabase.functions.invoke('admin-google-cloud', { body: {} });
+    if (error) throw error;
+    return data;
+  }, state.context.user_id);
 }
 
 async function refreshAll() {
@@ -221,6 +234,7 @@ async function refreshAll() {
       ["owner", "moderator"].includes(state.context.role) ? loadReports() : Promise.resolve(),
       state.context.role === "owner" ? loadAudit() : Promise.resolve(),
       state.context.role === "owner" ? loadAdmins() : Promise.resolve(),
+      state.currentSection === "google-cloud" ? loadGoogleCloud() : Promise.resolve(),
     ]);
     const failedPanels = panelResults.filter((result) => result.status === "rejected");
     if (failedPanels.length) {
@@ -1861,6 +1875,10 @@ function emptyTableRow(message, colspan) {
 }
 
 function switchSection(sectionName) {
+  if (sectionName === 'google-cloud') {
+    if (state.context?.role !== 'owner') return;
+    void loadGoogleCloud();
+  }
   if (sectionName === 'flags' && state.context?.role === 'owner') {
     mountRoadTripPlaces(document.querySelector('#roadTripPlacesControls'), callRpc, showToast, state.context.user_id);
   }
