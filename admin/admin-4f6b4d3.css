@@ -1325,6 +1325,86 @@ tbody tr:hover {
   background: linear-gradient(150deg, rgba(31, 17, 23, 0.9), rgba(19, 15, 20, 0.95));
 }
 
+.google-cloud-dashboard {
+  display: grid;
+  gap: 16px;
+}
+
+.google-cloud-summary {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.google-cloud-card strong {
+  overflow-wrap: anywhere;
+}
+
+.google-cloud-notice {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--text-secondary);
+}
+
+.google-cloud-panel {
+  min-width: 0;
+}
+
+.google-cloud-panel .table-scroll {
+  max-height: 500px;
+  overflow: auto;
+}
+
+.google-cloud-panel th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 1;
+}
+
+.google-cloud-panel td {
+  vertical-align: top;
+}
+
+.google-cloud-service {
+  display: grid;
+  gap: 4px;
+  min-width: 170px;
+  max-width: 360px;
+  overflow-wrap: anywhere;
+}
+
+.google-cloud-service small {
+  color: var(--text-secondary);
+}
+
+.google-quota-meter {
+  display: grid;
+  gap: 6px;
+  min-width: 110px;
+}
+
+.google-quota-meter progress {
+  width: 100%;
+  height: 7px;
+  accent-color: var(--accent);
+}
+
+.google-quota-meter progress.quota-warning {
+  accent-color: #ffc36a;
+}
+
+@media (max-width: 900px) {
+  .google-cloud-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .google-cloud-summary {
+    grid-template-columns: 1fr;
+  }
+}
+
 .warning-badge {
   display: inline-flex;
   align-items: center;

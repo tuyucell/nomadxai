@@ -11,7 +11,7 @@
   >
   <title>Tourguy Control Room</title>
   <link rel="icon" href="../assets/images/app-icon.png">
-  <link rel="stylesheet" href="admin-4f6b4d3.css?v=20261102places">
+  <link rel="stylesheet" href="admin-4f6b4d3.css?v=20261222google">
 </head>
 <body>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -87,6 +87,9 @@
       <nav class="nav-list" aria-label="Admin navigation">
         <button class="nav-item is-active" type="button" data-section="overview">
           <span class="nav-icon">⌁</span> Overview
+        </button>
+        <button class="nav-item" type="button" data-section="google-cloud" data-role="owner">
+          <span class="nav-icon">☁</span> Google Cloud
         </button>
         <button class="nav-item" type="button" data-section="flags">
           <span class="nav-icon">⚑</span> Feature flags
@@ -215,6 +218,10 @@
               <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener" style="color: var(--accent);">Official pricing</a>
             </p>
           </article>
+        </section>
+
+        <section id="section-google-cloud" class="panel-section">
+          <div id="googleCloudDashboard" class="google-cloud-dashboard" aria-live="polite"></div>
         </section>
 
         <section id="section-flags" class="panel-section">
@@ -566,6 +573,6 @@
     </div>
   </div>
 
-  <script type="module" src="admin-4f6b4d3.js?v=20261102places"></script>
+  <script type="module" src="admin-4f6b4d3.js?v=20261222google"></script>
 </body>
 </html>
